@@ -39,6 +39,11 @@ jobs:
           fi
           echo "PROJECT_DIR=$(dirname "$POM")" >> "$GITHUB_ENV"
 
+      - name: Fix Paper 26.2 API version
+        run: |
+          sed -i 's/26.2-R0.1-SNAPSHOT/26.2.build.129-stable/g' "$PROJECT_DIR/pom.xml"
+          grep -n "paper-api" "$PROJECT_DIR/pom.xml"
+
       - name: Install ModelEngine dependency
         run: |
           mkdir -p "$PROJECT_DIR/libs"
